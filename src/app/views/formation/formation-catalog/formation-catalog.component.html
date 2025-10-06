@@ -1,0 +1,45 @@
+<form [formGroup]="fromGroup" class="create-formation-form">
+  <mat-form-field>
+    <mat-label>Titre</mat-label>
+    <label for="Title">Titre</label>
+    <input formControlName="Title" placeholder="Title" />
+    @if (isTitleLengthValid()) {
+    <mat-error>Titre trop court - min 5 caractères</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Lieu</mat-label>
+    <input matInput formControlName="location" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Description</mat-label>
+    <input matInput formControlName="description" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Tags</mat-label>
+    <input matInput formControlName="tags" />
+    <mat-hint>Tags séparés par une virgule</mat-hint>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Date</mat-label>
+    <input matInput [matDatepicker]="picker" formControlName="Date" /> // ça va
+    lier le input au component
+    <mat-hint>MM/DD/YYYY</mat-hint>
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+  <button mat-button (click)="addFormation()" [disabled]="!fromGroup.valid">
+    Ajouter
+  </button>
+  // c' est un bouton du formulaire tant qu il n est pas rempli on peut pas
+  ajouter
+</form>
+
+@for (formation of catalog; track formation.id) {
+<app-formation-card [formation]="formation"></app-formation-card>
+}
